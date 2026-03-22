@@ -3,15 +3,11 @@ from pathlib import Path as PathObj
 
 def get_file_info(working_dir, dir="."):
     try:
-        target = path.normpath( path.join(working_dir, dir) )
-
         abs_working = path.abspath(working_dir)
         abs_target = path.normpath( path.join(abs_working, dir) )
 
         common = path.commonpath([abs_working, abs_target])
         is_common = abs_working == common
-
-        print(f"abs_target: {abs_target}")
 
         if not is_common:
             return f'Error: Cannot list "{dir}" as it is outside '\
@@ -22,10 +18,11 @@ def get_file_info(working_dir, dir="."):
 
         dir_info = []
 
-        for item in PathObj(target).iterdir():
+        for item in PathObj(abs_target).iterdir():
+            short_path = item.relative_to(abs_working)
             info = item.info
             stats = item.stat()
-            dir_info.append(f"- {item}: file_size={stats.st_size} bytes, "
+            dir_info.append(f"- {short_path}: file_size={stats.st_size} bytes, "
                             f"is_dir={info.is_dir()}")
             
         return "\n".join(dir_info)
