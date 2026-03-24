@@ -1,4 +1,4 @@
-from functions import get_file_content as gfc
+from functions import files
 
 def main():
     working_dir = "calculator"
@@ -9,7 +9,7 @@ def main():
     print("\n\n")
 
     for file in test_files:
-        result = gfc.get_file_content(working_dir, file)
+        result = files.get_file_content(working_dir, file)
         print(f"Results for '{file}' content\n"
           f"{result}\n")
 

@@ -4,9 +4,18 @@ from google import genai
 from google.genai import types
 from dotenv import load_dotenv
 
+from prompts import prompt_1
+from functions import files
+from call_function import available_functions
+
 load_dotenv()
 api_key = os.environ.get("GEMINI_API_KEY")
 client = genai.Client(api_key=api_key)
+
+models = [
+    'gemma-3-27b-it',
+    'gemini-2.5-flash-lite'
+]
 
 def main():
     parser = argparse.ArgumentParser(description="Chatbot")
@@ -24,8 +33,13 @@ def main():
     )]
     
     response = client.models.generate_content(
-        model='gemma-3-27b-it',
-        contents=args.user_prompt
+        model=models[1],
+        contents=args.user_prompt,
+        config=types.GenerateContentConfig(
+            system_instruction=prompt_1,
+            tools=[available_functions],
+            temperature=0
+        )
     )
     meta = response.usage_metadata
 
@@ -40,8 +54,15 @@ def main():
         print(f"User prompt: {args.user_prompt}\n"
               f"Prompt tokens: {prompt_token_count}\n"
               f"Response tokens: {candidates_token_count}")
-        
-    print(f"Response:\n\t{response.text}")
+
+    parts = response.candidates[0].content.parts
+
+    if parts:
+        for i, part in enumerate(parts):
+             fc = part.function_call
+             if fc:
+                 print(f"Function Call: '{fc.name}' with {fc.args}")
+             print(f"Response: Part[{i}] - {part.text}")
 
 
 if __name__ == "__main__":

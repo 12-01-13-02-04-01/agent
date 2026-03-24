@@ -1,7 +1,20 @@
 from os import path
+from google.genai import types
 from config import FileConfig as FC
 
-MAX_CHARS = 10_000
+schema_get_files_info = types.FunctionDeclaration(
+    name="get_files_content",
+    description="Scan the first 10,000 characters of a file. truncating characters past max",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="File path to file for scanning",
+            ),
+        },
+    ),
+)
 
 def get_file_content(working_directory, file_path):
     try:

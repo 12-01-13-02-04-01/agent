@@ -1,11 +1,11 @@
-from functions import get_file_info as gfi
+from functions import files
 
 def main():
     working_dir = "calculator"
     test_path = [".", "pkg", "/bin", "../"]
     
     for path in test_path:
-        result = gfi.get_file_info(working_dir, path)
+        result = files.get_file_info(working_dir, path)
         print(f"Results for '{path}' directory\n"
           f"{result}")
 

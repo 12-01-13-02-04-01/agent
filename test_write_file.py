@@ -1,4 +1,4 @@
-from functions import write_file as wf
+from functions import files
 
 def main():
     working_dir = "calculator"
@@ -10,7 +10,7 @@ def main():
                     "this should not be allowed"]
     
     for i, path in enumerate(test_paths):
-        result = wf.write_file(working_dir, path, test_content[i])
+        result = files.write_file(working_dir, path, test_content[i])
         print(f"Results for writing file '{path}'\n"
               f"{result}")
 
