@@ -122,7 +122,7 @@ def run_python_file(working_directory, file_path, args=None):
 
 
 schema_get_file_content = types.FunctionDeclaration(
-    name="get_files_content",
+    name="get_file_content",
     description="Scan the first 10,000 characters of a file. truncating characters past max",
     parameters=types.Schema(
         type=types.Type.OBJECT,

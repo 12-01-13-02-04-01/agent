@@ -1,2 +1,0 @@
-class FileConfig:
-    MAX_READ_CHARS = 10_000
